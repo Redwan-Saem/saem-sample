@@ -1,0 +1,444 @@
+p {
+    color: #9ca3af;
+    transition: color 0.3s ease;
+}
+
+p:hover {
+    color: #4b5563; /* dark grey */
+}
+
+
+.features article .icon {
+    transition: 0.4s ease;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Hover effect */
+.features article:hover .icon {
+    transform: scale(1.2) rotate(5deg);
+    color: #6366f1;
+}
+
+/* Floating animation */
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* Optional glow */
+.features article:hover {
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+    border-radius: 10px;
+}
+
+h1 {
+  color-scheme: inherit;
+}
+
+p {
+  color: grey;
+}
+
+#header p {
+  font-size: 1.5em;
+  font-weight: 700;
+}
+
+.name-highlight {
+  color: #f56a6a;
+}
+
+#banner .image img,
+.image img {
+  width: 600px !important;
+  height: 600px !important;
+  object-fit: cover !important;
+  border-radius: 12px !important;
+}
+
+/* ---- Hobbies pick (Photography / Gaming) - AAUAUAA---- */
+.hobbies-tabs {
+  position: relative;
+}
+.hobbies-tabs input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+/* Hide the theme's tick/checkmark on the hobby tab labels */
+.hobbies-tabs .hobby-tab::before {
+  display: none !important;
+}
+.hobby-tab {
+  display: inline-block;
+  padding: 0.5em 1.2em;
+  margin-right: 0.5em;
+  margin-bottom: 1em;
+  cursor: pointer;
+  color: #7f888f;
+  border-bottom: 2px solid transparent;
+  font-weight: 600;
+}
+.hobby-tab:hover {
+  color: #f56a6a;
+}
+#pick-photo:checked ~ .tab-photo,
+#pick-gaming:checked ~ .tab-gaming {
+  color: #f56a6a;
+  border-bottom-color: #f56a6a;
+}
+.hobby-panel {
+  display: none;
+  margin-top: 0.5em;
+}
+#pick-photo:checked ~ .hobby-panel-photo,
+#pick-gaming:checked ~ .hobby-panel-gaming {
+  display: block;
+}
+.hobby-desc {
+  margin-bottom: 1em;
+}
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1em;
+}
+.photo-item {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f0f0f0;
+}
+.photo-item img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 8px !important;
+}
+.gaming-rank {
+  margin-bottom: 1em;
+  padding: 0.5em 0;
+}
+.rank-value {
+  color: #f56a6a;
+  font-weight: 700;
+}
+.gaming-image {
+  margin-bottom: 1.5em;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f0f0f0;
+}
+.gaming-image img {
+  width: 100% !important;
+  max-width: 600px;
+  height: auto !important;
+  display: block;
+  margin: 0 auto;
+  border-radius: 12px !important;
+}
+@media (max-width: 600px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gaming-image img {
+    max-width: 100%;
+  }
+}
+/* ========== Dark Mode Toggle (fixed top-right, icon only – no oval) ========== */
+#darkToggle {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 10001;
+    width: auto;
+    height: auto;
+    min-width: 2rem;
+    min-height: 2rem;
+    padding: 0.25rem;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    color: #1a1a1a;
+    transition: color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+#darkToggle:hover {
+    transform: scale(1.1);
+    opacity: 0.85;
+}
+#darkToggle .icon-sun {
+    display: none;
+}
+body.dark #darkToggle {
+    color: #f87171;
+    background: transparent;
+    box-shadow: none;
+}
+body.dark #darkToggle:hover {
+    color: #fca5a5;
+}
+body.dark #darkToggle .icon-moon {
+    display: none;
+}
+body.dark #darkToggle .icon-sun {
+    display: block;
+}
+
+.icons li {
+    display: flex;
+    align-items: center;
+}
+
+/* ========== Light mode (default) ========== */
+body {
+    background: #f9fafb;
+    color: #111827;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ========== Global Dark Mode (black, not blue) ========== */
+body.dark {
+    background: #0a0a0a !important;
+    color: #e5e5e5;
+}
+body.dark #wrapper,
+body.dark #main,
+body.dark .inner,
+body.dark section {
+    background: #0a0a0a !important;
+}
+body.dark #main > .inner {
+    background: #0a0a0a !important;
+}
+body.dark #header {
+    background: #0a0a0a !important;
+    border-bottom-color: #262626;
+}
+body.dark #header p {
+    color: #fafafa;
+}
+body.dark .name-highlight {
+    color: #f87171;
+}
+body.dark p {
+    color: #d4d4d4;
+}
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark h4,
+body.dark h5,
+body.dark h6 {
+    color: #fafafa;
+}
+body.dark strong,
+body.dark b {
+    color: #e5e5e5;
+}
+body.dark a {
+    color: #f87171;
+    border-bottom-color: rgba(248, 113, 113, 0.4);
+}
+body.dark a:hover {
+    color: #fca5a5 !important;
+    border-bottom-color: #fca5a5;
+}
+body.dark .features article,
+body.dark .card,
+body.dark .service,
+body.dark .service-box .service,
+body.dark .box,
+body.dark .about-box,
+body.dark .contact-box {
+    background: #171717;
+    border-color: #262626;
+}
+body.dark .features article .icon {
+    color: #f87171;
+}
+body.dark #sidebar {
+    background: #0a0a0a !important;
+    border-left-color: #262626;
+}
+body.dark #sidebar .inner,
+body.dark #sidebar > .inner,
+body.dark #sidebar > .inner > .alt,
+body.dark section.alt {
+    background: #0a0a0a !important;
+}
+body.dark #sidebar a {
+    color: #a3a3a3;
+}
+body.dark #sidebar a:hover {
+    color: #fafafa;
+}
+body.dark .button,
+body.dark input[type="submit"],
+body.dark input[type="reset"],
+body.dark input[type="button"] {
+    background: #262626;
+    color: #fafafa;
+    border-color: #404040;
+}
+body.dark .button:hover,
+body.dark input[type="submit"]:hover,
+body.dark input[type="reset"]:hover,
+body.dark input[type="button"]:hover {
+    background: #404040;
+    border-color: #525252;
+}
+body.dark input[type="text"],
+body.dark input[type="password"],
+body.dark input[type="email"],
+body.dark input[type="tel"],
+body.dark input[type="search"],
+body.dark input[type="url"],
+body.dark select,
+body.dark textarea {
+    background: #171717;
+    color: #e5e5e5;
+    border-color: #262626;
+}
+body.dark input::placeholder,
+body.dark textarea::placeholder {
+    color: #737373;
+}
+body.dark #search input,
+body.dark #sidebar input[type="text"],
+body.dark #sidebar input[type="search"] {
+    background: #171717 !important;
+    color: #e5e5e5 !important;
+    border-color: #262626 !important;
+}
+body.dark #search input::placeholder,
+body.dark #sidebar input::placeholder {
+    color: #737373 !important;
+}
+body.dark table tbody tr {
+    border-color: #262626;
+}
+body.dark table th,
+body.dark table td {
+    border-color: #262626;
+    color: #e5e5e5;
+}
+body.dark .contact li,
+body.dark .contact-box ul li {
+    color: #d4d4d4;
+}
+body.dark .mini-posts article {
+    background: #171717;
+    border-color: #262626;
+}
+body.dark .hobby-tab {
+    color: #a3a3a3;
+}
+body.dark .hobby-tab:hover,
+body.dark #pick-photo:checked ~ .tab-photo,
+body.dark #pick-gaming:checked ~ .tab-gaming {
+    color: #f87171;
+}
+body.dark .photo-item,
+body.dark .gaming-image {
+    background: #262626;
+}
+body.dark .rank-value {
+    color: #f87171;
+}
+body.dark .icons a {
+    color: #a3a3a3;
+}
+body.dark .icons a:hover {
+    color: #fafafa;
+}
+body.dark blockquote {
+    border-left-color: #404040;
+    color: #d4d4d4;
+}
+body.dark .pagination a,
+body.dark .pagination span {
+    background: #171717;
+    border-color: #262626;
+    color: #e5e5e5;
+}
+body.dark .pagination a:hover {
+    background: #262626;
+}
+body.dark header.main {
+    border-bottom-color: #262626;
+}
+.dark p {
+  display: inline-block; /* Fits text width only [web:20][web:21] */
+  transition: all 0.3s ease; /* Smooth for background, padding, etc. [web:9] */
+  background-color: transparent;
+  padding: 0.2em 0.4em; /* Optional tight padding */
+}
+
+.dark p:hover {
+  background-color: rgba(255, 255, 255, 0.1); /* Text-bounded highlight [web:11] */
+  border-radius: 4px;
+  padding: 0.2em 0.5em; /* Slight expand on hover */
+}
+.dark p {
+  position: relative; /* Anchors ::after [web:17] */
+  display: inline-block; /* Constrains to text bounds [web:20] */
+  color: var(--text-primary, #e0e0e0);
+  text-decoration: none; /* Removes default underline */
+  transition: color 0.3s ease;
+}
+
+.dark p::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%; /* Matches text width via parent [web:20] */
+  height: 2px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.6), rgba(100,200,255,0.8)); /* Glowing effect for dark [web:17] */
+  transform: scaleX(0); /* Starts hidden */
+  transform-origin: right center; /* Animates from right [web:20] */
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smooth ease-out [web:9] */
+}
+
+.dark p:hover::after {
+  transform: scaleX(1); /* Expands to full text width */
+  transform-origin: left center;
+}
+
+.dark p:hover {
+  color: #ffffff; /* Brighten text on hover */
+}
+.table-wrapper {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smooth lift + shadow [web:9] */
+  border-radius: 8px;
+  overflow: hidden; /* Ensures rounded corners on table */
+}
+
+.table-wrapper:hover {
+  transform: translateY(-4px); /* Lifts box up */
+  box-shadow: 0 12px 32px rgba(255, 255, 255, 0.15); /* Soft glow for dark mode */
+}
+
+/* Optional: Enhance table rows for better interaction */
+.table-wrapper table {
+  transition: box-shadow 0.3s ease;
+}
+
+.table-wrapper tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.08); /* Subtle row highlight */
+  transform: scaleX(1.02); /* Slight expand */
+}
+
